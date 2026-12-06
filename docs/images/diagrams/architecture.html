@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>채팅 화면에서 LLM과 MCP 서버까지</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: #F7F7F8; color: #111113; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1040px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #6B6B73; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: #111113; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">시스템 구성 · skala-mini-ai-service</p>
+    <h1>채팅 화면에서 LLM과 MCP 서버까지</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">채팅 화면에서 LLM과 MCP 서버까지</title>
+        <desc id="architecture-desc">브라우저 채팅 화면이 8600 프록시를 거쳐 FastAPI 서버(8100)에 질문을 보내고, 서버의 LangGraph 그래프가 MCP 서버(stdio)와 LLM 백엔드를 부르며, 세션은 SQLite에, 추적은 LangSmith에 남는 구성도.</desc>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6B6B73"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5E4460"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2459D6"/></marker></defs>
+        <rect width="100%" height="100%" fill="#F7F7F8"/>
+        <path d="M 210,88 H 250" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 420,88 H 460" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 545,116 V 200" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 460,228 H 420" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 545,256 V 330 H 420" fill="none" stroke="#6B6B73" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <path d="M 630,218 H 650 Q 658,218 658,210 V 164 Q 658,156 666,156 H 690" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 630,240 H 650 Q 658,240 658,248 V 408 Q 658,416 666,416 H 690" fill="none" stroke="#2459D6" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="530" y="150" width="30" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="545" y="162" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">SSE</text>
+        <rect x="474" y="310" width="32" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="490" y="322" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">추적</text>
+        <rect x="40" y="60" width="170" height="56" rx="20" fill="#F7F7F8"/>
+        <rect x="40" y="60" width="170" height="56" rx="20" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="125" y="85" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">채팅 화면</text>
+        <text x="125" y="101" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">web_chat.html · Vue 3</text>
+        <rect x="250" y="60" width="170" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="250" y="60" width="170" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="335" y="85" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">프록시</text>
+        <text x="335" y="101" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">web_demo_server.py · :8600</text>
+        <rect x="460" y="60" width="170" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="460" y="60" width="170" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="545" y="85" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">API 서버</text>
+        <text x="545" y="101" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">server.py · FastAPI :8100</text>
+        <rect x="460" y="200" width="170" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="460" y="200" width="170" height="56" rx="6" fill="rgba(94,68,96,0.08)" stroke="#5E4460" stroke-width="1"/>
+        <text x="545" y="225" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">LangGraph 그래프</text>
+        <text x="545" y="241" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">AGENT_DOMAIN</text>
+        <rect x="250" y="200" width="170" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="250" y="200" width="170" height="56" rx="6" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="335" y="225" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">세션</text>
+        <text x="335" y="241" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SQLite · session.db</text>
+        <rect x="250" y="302" width="170" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="250" y="302" width="170" height="56" rx="6" fill="rgba(36,89,214,0.05)" stroke="#2459D6" stroke-width="1"/>
+        <text x="335" y="327" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">LangSmith</text>
+        <text x="335" y="343" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">@traceable</text>
+        <rect x="690" y="40" width="250" height="232" rx="8" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.25)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="702" y="58" fill="#6B6B73" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">MCP 서버 · stdio</text>
+        <rect x="710" y="70" width="210" height="52" rx="6" fill="#F7F7F8"/>
+        <rect x="710" y="70" width="210" height="52" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="815" y="93" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">ops</text>
+        <text x="815" y="109" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">모니터링 Tool · runbook · 카탈로그</text>
+        <rect x="710" y="136" width="210" height="52" rx="6" fill="#F7F7F8"/>
+        <rect x="710" y="136" width="210" height="52" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="815" y="159" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">rating</text>
+        <text x="815" y="175" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">통계 Tool · 기준표 · 사례 · 조문</text>
+        <rect x="710" y="202" width="210" height="52" rx="6" fill="#F7F7F8"/>
+        <rect x="710" y="202" width="210" height="52" rx="6" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="815" y="225" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">docs</text>
+        <text x="815" y="241" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">API 문서 · 에이전트는 쓰지 않음</text>
+        <rect x="690" y="300" width="250" height="232" rx="8" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.25)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="702" y="318" fill="#6B6B73" font-size="9" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">LLM 백엔드 · LLM_BACKEND</text>
+        <rect x="710" y="330" width="210" height="52" rx="6" fill="#F7F7F8"/>
+        <rect x="710" y="330" width="210" height="52" rx="6" fill="rgba(36,89,214,0.05)" stroke="#2459D6" stroke-width="1"/>
+        <text x="815" y="353" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Ollama</text>
+        <text x="815" y="369" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">qwen3:0.6b · 8b · embedding</text>
+        <rect x="710" y="396" width="210" height="52" rx="6" fill="#F7F7F8"/>
+        <rect x="710" y="396" width="210" height="52" rx="6" fill="rgba(36,89,214,0.05)" stroke="#2459D6" stroke-width="1"/>
+        <text x="815" y="419" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">OpenAI</text>
+        <text x="815" y="435" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">과금 · 시연용</text>
+        <rect x="710" y="462" width="210" height="52" rx="6" fill="#F7F7F8"/>
+        <rect x="710" y="462" width="210" height="52" rx="6" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="815" y="485" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">fake</text>
+        <text x="815" y="501" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">결정론 · 시험과 CI</text>
+        <line x1="40" y1="560" x2="920" y2="560" stroke="rgba(17,17,19,0.1)" stroke-width="0.8"/>
+        <rect x="40" y="580" width="28" height="16" rx="8" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="76" y="593" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">사용자 쪽</text>
+        <rect x="156" y="580" width="28" height="16" rx="3" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="192" y="593" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">프로세스</text>
+        <rect x="268" y="580" width="28" height="16" rx="3" fill="rgba(36,89,214,0.05)" stroke="#2459D6" stroke-width="1"/>
+        <text x="304" y="593" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">외부 모델 · 서비스</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
