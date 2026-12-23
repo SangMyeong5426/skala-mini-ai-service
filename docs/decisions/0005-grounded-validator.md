@@ -58,7 +58,7 @@
 | **b1** | 질문 무관 (**실제 응답 원문**) | **놓침** — 판정 모델이 relevant·faithful 모두 참으로 냈다 |
 
 검수 평가는 `validate_node` 하나만 부르므로 이 차이가 곧 이 항목의 효과다. 원자료는
-[`02-measurement.md`](../task1/02-measurement.md#final).
+[`02-measurement.md`](../task1/02-measurement.md#final-항목-15-모두--2026-10-20).
 
 ## 한계와 트레이드오프
 
